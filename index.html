@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf8" />
+    <title>Les glaciers des Grisons</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Chargement des données -->
+    <script src="data/glac1850.js"></script>
+    <script src="data/glac1850all.js"></script>
+    <script src="data/glac1931.js"></script>
+    <script src="data/glac1931all.js"></script>
+    <script src="data/glac1973.js"></script>
+    <script src="data/glac1973all.js"></script>
+    <script src="data/glac2010.js"></script>
+    <script src="data/glac2010all.js"></script>
+    <script src="data/glac2016.js"></script>
+    <script src="data/glac2016all.js"></script>
+    <script src="data/grisons.js"></script>
+    <script src="data/stats.js"></script>
+  </head>
+
+  <body>
+    <h1><a href="http://igd-bld05.unil.ch/leiholze/" style="text-decoration: none; color:black">Les glaciers des Grisons</a></h1>
+    <h2><a href="http://igd-bld05.unil.ch/leiholze/" style="text-decoration: none; color:black">Évolution de l'étendue des glaciers dans le canton des Grisons de 1850 à 2016</a></h2>
+
+    <div class="timeline">
+      <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+      	 viewBox="0 0 70 421" style="enable-background:new 0 0 70 400;" xml:space="preserve">
+        <style type="text/css">
+        	.st0{stroke:#000000;stroke-width:2;stroke-miterlimit:10;}
+        	.st1{fill:#FFFFFF;stroke:#000000;stroke-width:2;stroke-miterlimit:10;}
+        	.st2{font-size:24px; font-weight:500; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+          .st3{fill:#000000;stroke:#000000;stroke-width:2;stroke-miterlimit:10;}
+        </style>
+        <line class="st0" x1="59" y1="5" x2="59" y2="395"/>
+        <circle id="s1" onclick="change_stats(1)" class="st1" cx="59" cy="11" r="10"/>
+        <circle id="s2" onclick="change_stats(2)" class="st1" cx="59" cy="105" r="10"/>
+        <circle id="s3" onclick="change_stats(3)" class="st1" cx="59" cy="200" r="10"/>
+        <circle id="s4" onclick="change_stats(4)" class="st1" cx="59" cy="295" r="10"/>
+        <circle id="s5" onclick="change_stats(5)" class="st1" cx="59" cy="389" r="10"/>
+        <text transform="matrix(1 0 0 1 0 42.4536)" class="st2">1850</text>
+        <text transform="matrix(1 0 0 1 0 231.454)" class="st2">1973</text>
+        <text transform="matrix(1 0 0 1 0 326.454)" class="st2">2010</text>
+        <text transform="matrix(1 0 0 1 0 420.454)" class="st2">2016</text>
+        <text transform="matrix(1 0 0 1 0 136.454)" class="st2">1931</text>
+      </svg>
+    </div>
+
+    <div class="stats-annees">
+      <h3>Les <a href="https://www.glamos.ch/fr/downloads#inventories/B36-26">données</a> concernant l’étendue des glaciers montrées dans cette carte sont distribuées par le réseau des relevés glaciologiques suisse (<a href="https://www.glamos.ch/fr/#/B36-26">GLAMOS</a>). Leur représentation s’arrête donc aux frontières nationales. On s’intéresse ici en particulier au canton des Grisons car c’est un exemple remarquable de disparition des glaciers.<p>En cliquant sur la timeline on trouvera des informations sur la surface et le nombre des glaciers. Nous remarquerons que le nombre de glaciers va d'abord augmenter, mais ce n'est malheureusement pas une bonne nouvelle. Souvent, lorsqu'un glacier se retire, il se sépare en plusieurs parties en suivant le relief (<a href="https://www.lemanbleu.ch/fr/Actualite/Suisse/Les-glaciers-de-Tsanfleuron-et-du-Scex-Rouge-sont-desormais-separes.html">ici</a> un exemple), ainsi chaque partie sera considérée comme un glacier indépendant. En réalité, la surface totale diminue de façon constante à l'exception de 2016. Or, ceci n'est pas dû à une augmentation réelle de la surface, mais simplement à une plus grande précision des données de 2016.</p><p>En faisant défiler la timeline, nous observerons en effet que, malgré l'éventuelle augmentation de la surface, toutes les langues glaciaires reculent.</p></h3>
+
+    </div>
+
+    <div id="map"></div>
+    <script src="index.js"></script>
+  </body>
+</html>
